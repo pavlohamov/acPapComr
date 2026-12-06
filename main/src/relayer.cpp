@@ -72,7 +72,7 @@ static int init_gpio(void) {
 
 static inline void setRly(int rly, bool state) {
 	static const int lut[] = {
-#if 01
+#if 0
 			BOARD_CFG_GPIO_RLY_1_L, BOARD_CFG_GPIO_RLY_2_L,
 #else
 			BOARD_CFG_GPIO_RLY_1_H, BOARD_CFG_GPIO_RLY_2_H,

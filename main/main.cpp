@@ -359,7 +359,7 @@ extern "C" void app_main() {
 
 	QueueHandle_t queue = xQueueCreate(16, sizeof(uint32_t));
 
-	auto onButtonPress = [&relayer, &queue](int btn, int evt, void *arg) {
+	auto onButtonPress = [&relayer, &queue](int btn, int evt) {
 		Buttons::Wrapper &buttonHolder = Buttons::Wrapper::instance();
 		if (evt != Buttons::RELEASE) // todo: fix call from isr
 			ESP_LOGE(TAG, "btn %d stt %d %d", btn, evt, buttonHolder.pressed_for(btn));
@@ -383,7 +383,7 @@ extern "C" void app_main() {
 			portYIELD_FROM_ISR();
 		}
 	};
-	auto onBrownout = [&queue](int btn, int evt, void *arg) {
+	auto onBrownout = [&queue](int btn, int evt) {
 		uint32_t sig = EVT_Brownout;
 		if (!xPortInIsrContext()) {
 			xQueueSend(queue, &sig, 0);
@@ -397,8 +397,8 @@ extern "C" void app_main() {
 	};
 
 	Buttons::Wrapper &buttonHolder = Buttons::Wrapper::instance();
-	buttonHolder.add(BOARD_CFG_GPIO_USER_BTN, 0, 0, onButtonPress, nullptr);
-	buttonHolder.add(BOARD_CFG_GPIO_BROWNOUT, 0, 1, onBrownout, nullptr);
+	buttonHolder.add(BOARD_CFG_GPIO_USER_BTN, 0, 0, onButtonPress);
+	buttonHolder.add(BOARD_CFG_GPIO_BROWNOUT, 0, 1, onBrownout);
 
 	static const esp_timer_create_args_t hbc = {
 		.callback = onHbTout,
